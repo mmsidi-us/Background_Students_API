@@ -1,17 +1,9 @@
 from fastapi import FastAPI
-from database import Base, engine
-from routers import students
+from app.routers import reports
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+app = FastAPI(title="Background Tasks API")
 
-app = FastAPI(
-    title="Student Database CRUD API",
-    description="Six-endpoint CRUD service for managing student records.",
-    version="1.0.0",
-)
-
-app.include_router(students.router)
+app.include_router(reports.router, prefix="/reports", tags=["Reports"])
 
 
 @app.get("/", tags=["Health"])
